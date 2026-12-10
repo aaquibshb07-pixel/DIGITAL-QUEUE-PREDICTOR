@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>New Customer Registration</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <main>
+
+            <!-- Page Header -->
+            <header class="top">
+
+                <div>
+                    <h1>New Customer Registration</h1>
+                    <p>Register a customer and generate a queue token</p>
+                </div>
+
+                <a class="btn blue"
+                   href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+
+            </header>
+
+            <!-- Registration Form -->
+            <div class="panel" style="max-width: 650px;">
+
+                <form method="post" class="form-grid">
+
+                    <label class="wide">
+                        Customer Name
+
+                        <input
+                            type="text"
+                            name="customer_name"
+                            maxlength="80"
+                            required
+                            placeholder="Enter customer full name">
+                    </label>
+
+                    <label class="wide">
+                        Select Service
+
+                        <select name="service" required>
+
+                            {% for s in services %}
+
+                            <option value="{{ s }}">
+                                {{ s }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+                    </label>
+
+                    <div class="wide">
+
+                        <button class="btn blue" type="submit">
+                            Register & Generate Token
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- Error Message -->
+                {% if error %}
+
+                <p class="err">
+                    {{ error }}
+                </p>
+
+                {% endif %}
+
+                <!-- Registration Result -->
+                {% if result %}
+
+                <div class="panel" style="margin-top: 16px;">
+
+                    <h3>Registration Successful</h3>
+
+                    <p>
+                        Customer:
+                        <b>{{ result.name }}</b>
+                    </p>
+
+                    <p>
+                        Service:
+                        {{ result.service }}
+                    </p>
+
+                    <p>
+                        Your Token:
+                        <b class="big">{{ result.code }}</b>
+                    </p>
+
+                    <p>
+                        Please wait for your token to be called.
+                    </p>
+
+                    <button
+                        class="btn teal"
+                        type="button"
+                        onclick="window.print()">
+                        Print Token
+                    </button>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

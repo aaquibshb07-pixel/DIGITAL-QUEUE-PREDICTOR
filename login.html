@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>QueueFlow Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="login-body">
+
+    <form class="login-card" method="post">
+
+        <!-- Logo -->
+        <div class="logo-big">
+            QueueFlow
+        </div>
+
+        <p class="muted">
+            Digital Queue Predictor
+        </p>
+
+        <!-- Username -->
+        <label for="username">
+            Username
+        </label>
+
+        <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            autofocus>
+
+        <!-- Password -->
+        <label for="password">
+            Password
+        </label>
+
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required>
+
+        <!-- Error Message -->
+        {% if error %}
+
+        <p class="err">
+            {{ error }}
+        </p>
+
+        {% endif %}
+
+        <!-- Login Button -->
+        <button class="btn blue" type="submit">
+            Login
+        </button>
+
+        <!-- Customer Registration -->
+        <p class="muted">
+            Customer?
+            <a href="{{ url_for('register_customer') }}">
+                Register here
+            </a>
+        </p>
+
+    </form>
+
+</body>
+</html>

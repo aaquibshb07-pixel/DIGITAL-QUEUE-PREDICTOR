@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-page="reports">
+
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <main>
+
+            <!-- Page Header -->
+            <header class="top">
+                <div>
+                    <h1>Analytics & Reports</h1>
+                </div>
+            </header>
+
+            <!-- Analytics Panel -->
+            <div class="panel">
+
+                <h3>Registrations by Hour</h3>
+
+                <canvas
+                    id="reportChart"
+                    width="900"
+                    height="350">
+                </canvas>
+
+                <!-- Total Tokens -->
+                <p>
+                    Total tokens: {{ total }}
+                </p>
+
+                <!-- Queue Summary -->
+                <p>
+                    Waiting: {{ summary.get('waiting', 0) }}
+                    ·
+                    Serving: {{ summary.get('serving', 0) }}
+                    ·
+                    Completed: {{ summary.get('done', 0) }}
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Existing JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

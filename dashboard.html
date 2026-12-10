@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>QueueFlow Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-page="dashboard">
+
+<div class="layout">
+
+    {% include 'sidebar.html' %}
+
+    <main>
+
+        <!-- Header -->
+        <header class="top">
+
+            <div>
+                <h1>QueueFlow Dashboard</h1>
+                <p>Live hospital queue and customer analytics</p>
+            </div>
+
+            <div class="user">
+                <span class="dot" id="online"></span>
+                <span id="onlineTxt">Connecting...</span>
+
+                · Welcome, {{ session.get('name', 'Staff') }}
+
+                <a class="btn blue" href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+            </div>
+
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+
+            <div class="card c-blue">
+                <div class="ico">👥</div>
+                <div>
+                    <small>Total Customers Today</small>
+                    <b id="total">0</b>
+                </div>
+            </div>
+
+            <div class="card c-teal">
+                <div class="ico">🕒</div>
+                <div>
+                    <small>Waiting Customers</small>
+                    <b id="waiting">0</b>
+                </div>
+            </div>
+
+            <div class="card c-purple">
+                <div class="ico">⏱</div>
+                <div>
+                    <small>Estimated Waiting Time</small>
+                    <b><span id="wait">0</span> min</b>
+                </div>
+            </div>
+
+            <div class="card c-orange">
+                <div class="ico">✔</div>
+                <div>
+                    <small>Completed Services</small>
+                    <b id="completed">0</b>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Middle Section -->
+        <section class="mid">
+
+            <!-- AI Face Detection -->
+            <div class="panel">
+
+                <h3>
+                    📷 AI Face Detection
+                    <span class="badge off" id="aiBadge">
+                        AI Paused
+                    </span>
+                </h3>
+
+                <p id="cameraMsg" class="muted" aria-live="polite">
+                    Camera is off. Select Camera On to start local camera detection.
+                </p>
+
+                <div class="cam">
+
+                    <img id="feed"
+                         src="{{ url_for('video_feed') }}"
+                         alt="Live camera feed">
+
+                    <span class="tag g">
+                        Live Face Count:
+                        <b id="peopleTag">0</b>
+                    </span>
+
+                    <span class="tag live">● LIVE</span>
+
+                    <button class="btn blue camBtn" id="camBtn">
+                        Camera On
+                    </button>
+
+                </div>
+
+                <p>
+                    Camera count is an estimate of visible faces,
+                    not the registered patient count.
+                </p>
+
+            </div>
+
+            <!-- Registration Chart -->
+            <div class="panel">
+
+                <h3>📊 Registrations by Hour</h3>
+
+                <canvas id="chart" width="720" height="330">
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Section -->
+        <section class="bottom">
+
+            <div class="panel">
+                <h3>Service-wise Waiting Queue</h3>
+                <div id="bars"></div>
+            </div>
+
+            <div class="panel">
+
+                <h3>Quick Actions</h3>
+
+                <div class="qa">
+
+                    <a class="qbtn blue"
+                       href="{{ url_for('register_customer') }}">
+                        New Registration
+                    </a>
+
+                    <a class="qbtn teal"
+                       href="{{ url_for('services') }}">
+                        Get Token
+                    </a>
+
+                    <a class="qbtn purple"
+                       href="{{ url_for('reports') }}">
+                        Analytics
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>System Status</h3>
+
+                <p>
+                    Camera:
+                    <span id="stCam">Off</span>
+                </p>
+
+                <p>
+                    Database:
+                    <span id="stDb">Checking...</span>
+                </p>
+
+                <p>
+                    Currently Serving:
+                    <b id="serving">--</b>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Live Customer Queue -->
+        <section class="panel" style="margin-top: 16px;">
+
+            <h3>
+                Live Customer Queue
+
+                {% if session.get('role') == 'admin' %}
+                    <a class="btn blue"
+                       href="{{ url_for('admin') }}">
+                        Manage Queue
+                    </a>
+                {% endif %}
+
+            </h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Customer Name</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>Registered At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="queueRows">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading queue...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JavaScript -->
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+</html>

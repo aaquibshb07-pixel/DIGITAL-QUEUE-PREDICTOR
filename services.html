@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>QueueFlow - Services</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-page="services">
+
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <main>
+
+            <!-- Page Header -->
+            <header class="top">
+
+                <div>
+                    <h1>
+                        {{ 'Prediction' if page == 'prediction' else 'Services' }}
+                    </h1>
+
+                    <p>
+                        Get a token or check your place in the queue
+                    </p>
+                </div>
+
+                <a class="btn blue"
+                   href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+
+            </header>
+
+            <!-- Services Section -->
+            <section class="bottom">
+
+                <!-- Get Token -->
+                <div class="panel">
+
+                    <h3>Get Token</h3>
+
+                    <select id="svc">
+
+                        {% for s in services %}
+
+                        <option>{{ s }}</option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <button class="btn blue" id="getTok" type="button">
+                        Get Token
+                    </button>
+
+                    <p id="tokOut" class="allok"></p>
+
+                </div>
+
+                <!-- Check Queue Status -->
+                <div class="panel" id="status">
+
+                    <h3>Check Status</h3>
+
+                    <input
+                        type="text"
+                        id="code"
+                        placeholder="e.g. A-101">
+
+                    <button class="btn teal" id="chk" type="button">
+                        Check
+                    </button>
+
+                    <p id="stOut"></p>
+
+                </div>
+
+                <!-- Predicted Waiting Time -->
+                <div class="panel">
+
+                    <h3>Predicted Wait</h3>
+
+                    <p class="big">
+                        <span id="pw">--</span> min
+                    </p>
+
+                    <small>
+                        Live people count × 1.5 min per person
+                    </small>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Existing JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

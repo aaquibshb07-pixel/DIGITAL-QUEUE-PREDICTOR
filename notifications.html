@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Notifications</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <main>
+
+            <!-- Page Header -->
+            <header class="top">
+                <div>
+                    <h1>Notifications</h1>
+                </div>
+            </header>
+
+            <!-- Mark All as Read -->
+            <button class="btn blue" id="markRead" type="button">
+                Mark all as read
+            </button>
+
+            <!-- Notifications List -->
+            <section class="notifications-list">
+
+                {% for n in notifications %}
+
+                <div class="panel notice">
+
+                    <b>{{ n.title }}</b>
+
+                    <p>{{ n.message }}</p>
+
+                    <small>{{ n.created_at }}</small>
+
+                </div>
+
+                {% else %}
+
+                <p>No notifications.</p>
+
+                {% endfor %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Existing JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

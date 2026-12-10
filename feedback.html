@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Feedback</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-page="feedback">
+
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <main>
+
+            <!-- Page Header -->
+            <header class="top">
+                <div>
+                    <h1>Feedback</h1>
+                </div>
+            </header>
+
+            <!-- Feedback Form -->
+            <div class="panel">
+
+                <form id="feedbackForm">
+
+                    <label>
+                        Rating (1-5)
+
+                        <input
+                            type="number"
+                            name="rating"
+                            min="1"
+                            max="5"
+                            required>
+                    </label>
+
+                    <label>
+                        Message
+
+                        <textarea
+                            name="message"
+                            required></textarea>
+                    </label>
+
+                    <button class="btn blue" type="submit">
+                        Submit
+                    </button>
+
+                </form>
+
+                <p id="feedbackMsg"></p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Existing JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

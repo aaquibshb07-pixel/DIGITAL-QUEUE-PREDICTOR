@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>QueueFlow - Appointments</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body data-page="appointments">
+
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <main>
+
+            <!-- Page Header -->
+            <header class="top">
+                <div>
+                    <h1>Appointments</h1>
+                    <p>Book and manage hospital appointments</p>
+                </div>
+            </header>
+
+            <!-- Book Appointment -->
+            <div class="panel">
+
+                <h3>Book Appointment</h3>
+
+                <form id="appointmentForm" class="form-grid">
+
+                    <label>
+                        Patient Name
+                        <input
+                            type="text"
+                            name="patient_name"
+                            required>
+                    </label>
+
+                    <label>
+                        Service
+                        <select name="service">
+
+                            {% for s in services %}
+                            <option>{{ s }}</option>
+                            {% endfor %}
+
+                        </select>
+                    </label>
+
+                    <label>
+                        Date
+                        <input
+                            type="date"
+                            name="date"
+                            required>
+                    </label>
+
+                    <label>
+                        Time
+                        <input
+                            type="time"
+                            name="time"
+                            required>
+                    </label>
+
+                    <label class="wide">
+                        Notes
+                        <textarea
+                            name="notes"
+                            rows="3"></textarea>
+                    </label>
+
+                    <button class="btn blue" type="submit">
+                        Book Appointment
+                    </button>
+
+                    <p id="appointmentMsg"></p>
+
+                </form>
+
+            </div>
+
+            <!-- Your Appointments -->
+            <div class="panel" style="margin-top: 16px;">
+
+                <h3>Your Appointments</h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for a in appointments %}
+
+                            <tr>
+
+                                <td>{{ a.patient_name }}</td>
+
+                                <td>{{ a.service }}</td>
+
+                                <td>{{ a.appointment_date }}</td>
+
+                                <td>{{ a.appointment_time }}</td>
+
+                                <td>{{ a.status }}</td>
+
+                                <td>
+
+                                    {% if a.status == 'Booked' %}
+
+                                    <button
+                                        class="btn teal cancel-appt"
+                                        data-id="{{ a.id }}">
+                                        Cancel
+                                    </button>
+
+                                    {% else %}
+
+                                    —
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    No appointments booked yet.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Existing JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
